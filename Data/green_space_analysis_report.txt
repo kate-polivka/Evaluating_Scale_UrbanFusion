@@ -1,0 +1,40 @@
+================================================================================
+          CORRECTED GREEN SPACE MAPPING PIPELINE: STATISTICAL REPORT            
+================================================================================
+Date/Time: 2026-10-06 14:51:35
+Total Ground Images Input: 1071
+Successfully Segmented Images: 1071
+Matched Sentinel-2 Pairs: 1071
+--------------------------------------------------------------------------------
+
+1. GROUND TRUTH LAND COVER DISTRIBUTION (SAM/CLIP)
+--------------------------------------------------------------------------------
+                     mean        std  min     median    max
+impervious_pct  23.017113  34.448476  0.0   2.885632  100.0
+grass_pct       57.887282  35.621141  0.0  65.948781  100.0
+canopy_pct      19.095605  24.558168  0.0   6.969065  100.0
+
+
+2. DOMINANT GROUND COVER CLASSIFICATION METRICS (Satellite Model)
+--------------------------------------------------------------------------------
+Overall Dominant Cover Accuracy:    41.40%
+Cohen's Kappa Coefficient (k):      0.0545
+
+
+3. DETAILED CLASSIFICATION REPORT (Observation-Level Evaluation)
+--------------------------------------------------------------------------------
+                    precision    recall  f1-score   support
+
+Non-Vegetation (0)     0.2432    0.3830    0.2975        47
+    Grass/Lawn (1)     0.6882    0.4776    0.5639       134
+  Dense Canopy (2)     0.1458    0.2059    0.1707        34
+
+          accuracy                         0.4140       215
+         macro avg     0.3591    0.3555    0.3440       215
+      weighted avg     0.5051    0.4140    0.4435       215
+
+
+4. CONTINUOUS CANOPY PERCENTAGE REGRESSION METRICS
+--------------------------------------------------------------------------------
+Mean Absolute Error (MAE):          20.11%
+Coefficient of Determination (R^2): -0.1441

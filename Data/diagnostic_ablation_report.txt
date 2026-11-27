@@ -1,0 +1,86 @@
+==============================================================================
+ZERO-SAM DIAGNOSTIC RE-ANALYSIS REPORT
+==============================================================================
+
+[1] METADATA & PER-OBSERVATION SENTINEL-2 COVERAGE
+Total SAM/CLIP observations: 1071
+Metadata matched: 1071 / 1071
+Valid per-observation S2 GeoTIFFs extracted: 911 / 1071
+
+Observation Years:
+obs_year
+2000      1
+2006      1
+2007      7
+2008     13
+2009      2
+2012     12
+2013      9
+2014     14
+2015     19
+2016     97
+2017    180
+2018    353
+2019    363
+
+Seasonal Distribution:
+season
+Leaf-On (Jun-Aug)              521
+Shoulder (Apr-May, Sep-Oct)    437
+Leaf-Off (Nov-Mar)             113
+
+GPS Location Uncertainty Distribution (meters):
+  <= 10 m      : 369 (34.5%)
+  11 - 30 m    : 110 (10.3%)
+  31 - 100 m   : 112 (10.5%)
+  > 100 m      : 339 (31.7%)
+  Missing/null : 141 (13.2%)
+  Median=30.0 m, IQR=(8.0, 242.5) m, Max=27630.0 m
+
+Old Single-Scene NDVI vs. New Date-Matched 1x1 NDVI (n=911):
+  Pearson r = 0.6404 (p=2.62e-106), Mean |diff| = 0.1204
+  Old NDVI mean=0.6681 (SD=0.2211)
+  New NDVI mean=0.6245 (SD=0.2396)
+
+[2] MULTI-SCALE & STRATIFIED ABLATION TABLE (Group 5-Fold CV, no coordinate leakage)
+                                     Subset    n  r_canopy p_canopy  rho_canopy  r_total_veg p_total_veg  r_grass  CV_LR_R2_canopy  CV_SRF_R2_canopy  CV_LR_R2_veg  CV_Kappa_3cls  CV_Kappa_binVeg
+              Old Single-Scene (All N=1071) 1071    0.1671 3.81e-08      0.2314       0.1185    1.01e-04  -0.0006           0.0196            0.0186        0.0008         0.0477           0.0471
+                 Old Single-Scene | Leaf-On  521    0.1216 5.45e-03      0.1240       0.1195    6.30e-03   0.0341           0.0017           -0.0234       -0.0262         0.0469           0.0931
+          Old Single-Scene | GPS unc <= 10m  369    0.2417 2.65e-06      0.2858       0.1911    2.22e-04   0.0216           0.0378            0.0108        0.0293         0.0956           0.1249
+      Old Single-Scene | Leaf-On + GPS<=10m  190    0.1977 6.25e-03      0.1962       0.1600    2.74e-02   0.0280           0.0004           -0.0481       -0.0153         0.0550           0.0928
+          Old Single-Scene (Matched subset)  911    0.1492 6.12e-06      0.2237       0.1420    1.69e-05   0.0389          -0.0089           -0.0092        0.0103         0.0592           0.0955
+           New Date-Matched 1x1 (10m) - All  911   -0.0005 9.88e-01      0.0683       0.1531    3.43e-06   0.1491          -0.0369           -0.0322        0.0246         0.1239           0.1267
+           New Date-Matched 3x3 (30m) - All  911   -0.0096 7.72e-01      0.0629       0.1530    3.50e-06   0.1550          -0.0363           -0.0385        0.0145         0.0914           0.0930
+           New Date-Matched 5x5 (50m) - All  911   -0.0217 5.12e-01      0.0385       0.1285    1.00e-04   0.1393          -0.0346           -0.0140        0.0059         0.0842           0.0942
+                      New 1x1 + Raw B04/B08  911   -0.0005 9.88e-01      0.0683       0.1531    3.43e-06   0.1491          -0.0428           -0.0310        0.0182         0.1165           0.1361
+                New 1x1 | Leaf-On (Jun-Aug)  471    0.1139 1.34e-02      0.1283       0.2141    2.75e-06   0.1342          -0.0005           -0.0459       -0.0001         0.0785           0.1622
+      New 1x1 | Shoulder (Apr-May, Sep-Oct)  359    0.0347 5.12e-01      0.0815       0.1058    4.52e-02   0.0846          -0.0293           -0.0447       -0.0459        -0.0337          -0.0258
+               New 1x1 | Leaf-Off (Nov-Mar)   81   -0.2940 7.73e-03     -0.0946      -0.0375    7.40e-01   0.1862          -0.0767           -0.1782       -0.1745         0.1499          -0.0838
+                   New 1x1 | GPS unc <= 10m  317    0.0858 1.27e-01      0.1237       0.1778    1.48e-03   0.1209          -0.0348           -0.0524        0.0396         0.0523           0.1488
+                   New 1x1 | GPS unc <= 30m  417    0.0768 1.18e-01      0.1340       0.1698    4.98e-04   0.1189          -0.0125            0.0310        0.0337         0.0414           0.1589
+                   New 1x1 | GPS unc > 100m  278   -0.1102 6.65e-02     -0.0338       0.1004    9.47e-02   0.1629          -0.0777           -0.2195       -0.0566         0.0768           0.0994
+                  New 1x1 | GPS unc missing  116    0.1011 2.80e-01      0.0769       0.1332    1.54e-01   0.0439          -0.1407           -0.1452       -0.0465         0.0333           0.1340
+         CLEANEST: 1x1 + Leaf-On + GPS<=10m  166    0.2058 7.82e-03      0.1877       0.2088    6.95e-03   0.0749           0.0048           -0.0084       -0.0503         0.0578           0.1295
+         CLEANEST: 3x3 + Leaf-On + GPS<=10m  166    0.1506 5.28e-02      0.1225       0.1676    3.09e-02   0.0696          -0.0363            0.0442       -0.0600         0.0267           0.1097
+            CLEAN: 3x3 + Leaf-On + GPS<=30m  235    0.0682 2.98e-01      0.0798       0.1071    1.01e-01   0.0648          -0.0106           -0.0078       -0.0116         0.0429           0.0960
+Filtered Subset (filtered_ground_truth) 1x1   54   -0.2440 7.54e-02     -0.1447       0.0016    9.91e-01   0.2519          -0.0652           -0.0998       -0.1374         0.0440          -0.1551
+Filtered Subset (filtered_ground_truth) 3x3   54   -0.2168 1.15e-01     -0.0886       0.0146    9.16e-01   0.2349          -0.0664           -0.1509       -0.1539        -0.1587          -0.2366
+
+[3] WITHIN-COORDINATE VARIANCE DECOMPOSITION
+By exact rounded GPS coordinate (lat_r, lon_r):
+Multi-image groups (>=2 photos): 63 groups covering 303 images
+  canopy_pct     : Within-group variance = 58.6%
+  grass_pct      : Within-group variance = 68.6%
+  total_veg_pct  : Within-group variance = 63.4%
+  impervious_pct : Within-group variance = 63.4%
+  Multi-image groups disagreeing on dominant class: 54.0%
+
+By old Sentinel-2 pixel (ndvi_mean, savi_mean):
+Multi-image groups (>=2 photos): 95 groups covering 424 images
+  canopy_pct     : Within-group variance = 54.0%
+  grass_pct      : Within-group variance = 70.7%
+  total_veg_pct  : Within-group variance = 65.9%
+  impervious_pct : Within-group variance = 65.9%
+  Multi-image groups disagreeing on dominant class: 53.7%
+
+[4] Exported 100-image manual audit template to: diagnostic_outputs\manual_audit_sample_100.csv
