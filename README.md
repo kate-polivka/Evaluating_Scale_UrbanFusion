@@ -35,26 +35,9 @@ Rather than presenting a direct-fusion success claim, this study diagnoses **why
 .
 ├── README.md
 ├── Scripts/
-│   ├── Modified-2-CPU-Vit-b-Full-Analysis-Python-Standalone-Script.py
-│   ├── run_fast_diagnostics.py
-│   └── generate_diagnostic_figures.py
 ├── Data/
-│   ├── merged_ground_satellite.csv
-│   ├── filtered_ground_truth.csv
-│   ├── reextracted_ground_satellite_diagnostics.csv
-│   ├── ablation_summary.csv
-│   ├── manual_audit_sample_100.csv
-│   ├── green_space_analysis_report.txt
-│   └── ithaca_observations.json          # Metadata only (if included)
 └── Images/
-    ├── fig1_ground_cover_distribution.png
-    ├── fig2_satellite_index_correlations.png
-    ├── fig3_canopy_regression_performance.png
-    ├── fig4_confusion_matrix_dual.png
-    ├── fig5_feature_importance.png
-    ├── fig6_sample_qualitative_overlays.png
-    ├── ablation_correlations.png
-    └── date_matched_comparison.png
+
 ```
 
 ---
