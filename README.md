@@ -34,11 +34,11 @@ Rather than presenting a direct-fusion success claim, this study diagnoses **why
 ```text
 .
 ├── README.md
-├── scripts/
+├── Scripts/
 │   ├── Modified-2-CPU-Vit-b-Full-Analysis-Python-Standalone-Script.py
 │   ├── run_fast_diagnostics.py
 │   └── generate_diagnostic_figures.py
-├── data/
+├── Data/
 │   ├── merged_ground_satellite.csv
 │   ├── filtered_ground_truth.csv
 │   ├── reextracted_ground_satellite_diagnostics.csv
@@ -46,7 +46,7 @@ Rather than presenting a direct-fusion success claim, this study diagnoses **why
 │   ├── manual_audit_sample_100.csv
 │   ├── green_space_analysis_report.txt
 │   └── ithaca_observations.json          # Metadata only (if included)
-└── figures/
+└── Images/
     ├── fig1_ground_cover_distribution.png
     ├── fig2_satellite_index_correlations.png
     ├── fig3_canopy_regression_performance.png
