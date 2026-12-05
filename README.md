@@ -1,5 +1,7 @@
 # Why Opportunistic Citizen-Science Imagery Fails as Ground Truth for 10 m Sentinel-2 Urban Green Space Mapping
 
+View the preprint here: https://eartharxiv.org/repository/view/16461/
+
 **A Diagnostic Evaluation of Scale, GPS, and Phenological Mismatch**
 
 **Authors:** Kate Polivka ([ORCID: 0009-0004-0143-924X](https://orcid.org/0009-0004-0143-924X)), Joshua White ([ORCID: 0000-0001-7433-9961](https://orcid.org/0000-0001-7433-9961))  
@@ -130,9 +132,9 @@ If you use this code, diagnostic framework, or dataset in your work, please cite
 @article{polivka2026opportunistic,
   title   = {Why Opportunistic Citizen-Science Imagery Fails as Ground Truth for 10 m Sentinel-2 Urban Green Space Mapping: A Diagnostic Evaluation of Scale, GPS, and Phenological Mismatch},
   author  = {Polivka, Kate and White, Joshua},
-  journal = {[TODO: Journal Name / EarthArXiv Preprint]},
+  journal = {EarthArXiv Preprint},
   year    = {2026},
-  doi     = {[TODO: Insert DOI]}
+  doi     = {https://doi.org/10.31223/X5TF9R}
 }
 ```
 
